@@ -9,6 +9,7 @@ Kontext: Agentische Entwicklungsarbeit offenbart Unterschiede zwischen isolierte
 | Entscheidung | Status | Begründung |
 | --- | --- | --- |
 | ISO C89, tack, Single-Binary je Plattform | bestehende Projektzielvorgabe | Wartbarkeit, Portabilität, einfache Bereitstellung |
+| Eigenständiger Agent mit eigener kontrollierter Laufzeit, nicht nur Framework | vorgeschlagen | Vollständiger Aufgaben-/Aktions-/Verifikationszyklus; keine Modell- oder Assistentenduplizierung |
 | Modell/Policy/Gate/Execution separat | vorgeschlagen | Modell kann Gate nicht selbst bestehen lassen |
 | M0 nur Architektur/Forschung | vorgeschlagen für Review | Keine Ablenkung laufender Projekte; Entwurf vor Code |
 | Native Plattformadapter, provider- und hardwareunabhängiger Kern | vorgeschlagen | Lokale/remote Nutzung und realistische Portabilität |
@@ -27,6 +28,7 @@ Context: agentic development exposes gaps between isolated functionality, integr
 | Decision | Status | Rationale |
 | --- | --- | --- |
 | ISO C89, tack, single binary per platform | existing project target | Maintainability, portability, easy distribution |
+| Standalone agent with its own controlled runtime, not only a framework | proposed | Complete task/action/verification loop; no duplication of model or assistant |
 | Separate model/policy/gate/execution | proposed | Models cannot pass their own gates |
 | M0 architecture/research only | proposed for review | Avoid displacing ongoing projects, design before code |
 | Native platform adapters, provider-/hardware-neutral core | proposed | Local/remote deployment, realistic portability |

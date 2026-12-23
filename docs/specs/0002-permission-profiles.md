@@ -1,6 +1,6 @@
 # SPEC 0002 — Persistent Permission Profiles / Persistente Berechtigungsprofile
 
-Status: DRAFT · M0 · NUN-4711
+Status: DRAFT · M0 · NUN-0029
 
 ## DE
 

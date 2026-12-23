@@ -2,7 +2,7 @@
 
 ## DE
 
-Status aller Einträge: OPEN / Vorschlag; kein Implementierungsauftrag. P0 = Voraussetzung für sicher abnehmbaren Kern; P1 = Kernnutzen; P2 = späterer Ausbau. IDs stabil, Reihenfolge ist kein Freigabeplan. NUN-4711 bleibt bewusst erhalten.
+Status aller Einträge: OPEN / Vorschlag; kein Implementierungsauftrag. P0 = Voraussetzung für sicher abnehmbaren Kern; P1 = Kernnutzen; P2 = späterer Ausbau. IDs stabil, Reihenfolge ist kein Freigabeplan.
 
 | ID | P | Phase | Anforderung / Abnahmesignal |
 | --- | --- | --- | --- |
@@ -34,11 +34,12 @@ Status aller Einträge: OPEN / Vorschlag; kein Implementierungsauftrag. P0 = Vor
 | NUN-0026 | P1 | M1–6 | Messbare Progress-/Statusberichte: tatsächliche Zähler, keine erfundenen ETA/Prozente, sparse logs bei Redirect, Fehler/Abschluss eindeutig. |
 | NUN-0027 | P0 | M4 | Kandidaten-/Review-Vertrag: Tool-Erfolg nicht gleich Owner-Abnahme, immutable source snapshot, unabhängige Referenzprüfung, keine unbeaufsichtigten Release-Aktionen. |
 | NUN-0028 | P1 | M0–6 | BA-Wiederverwendung: Komponentenverträge mit ba_core/tack/cdxu prüfen, keine automatische Übernahme, Lizenz- und API-Kompatibilität bewerten; BASS/BASE/BAS-Pilotprofile. |
-| NUN-4711 | P0 | M2 | Persistente Berechtigungsprofile: benutzerverwaltetes, versioniertes Profil + Projektscope + Session-Ausnahmen + Widerruf, deny hat Vorrang; neue Vertrauensbereiche explizit bewilligen. Siehe [SPEC 0002](../specs/0002-permission-profiles.md). |
+| NUN-0029 | P0 | M2 | Persistente Berechtigungsprofile: benutzerverwaltetes, versioniertes Profil + Projektscope + Session-Ausnahmen + Widerruf, deny hat Vorrang; neue Vertrauensbereiche explizit bewilligen. Siehe [SPEC 0002](../specs/0002-permission-profiles.md). |
+| NUN-0030 | P0 | M2 | [Capability-Register](../specs/0003-execution-capabilities.md): tatsächlicher Ausführungshost und Shell, typisierte verfügbare UND autorisierte Tools, explizite Unbekannt-/Fehlerzustände, kontrollierte Neuentdeckung, keine geratenen Unix-Befehle unter Windows. Missing-tool- und Codefehler getrennt testen. |
 
 ## EN
 
-All items OPEN/proposed, not implementation authorization. P0 = prerequisite for safely accepted core; P1 = core value; P2 = later expansion. Stable IDs; sequence is not an approval plan. NUN-4711 is intentionally retained.
+All items OPEN/proposed, not implementation authorization. P0 = prerequisite for safely accepted core; P1 = core value; P2 = later expansion. Stable IDs; sequence is not an approval plan.
 
 | ID | P | Phase | Requirement / acceptance signal |
 | --- | --- | --- | --- |
@@ -70,4 +71,5 @@ All items OPEN/proposed, not implementation authorization. P0 = prerequisite for
 | NUN-0026 | P1 | M1–6 | Measurable progress/status: actual counters, no fabricated ETA/percentages, sparse redirected logs, distinct failure/completion. |
 | NUN-0027 | P0 | M4 | Candidate/review contract: tool success is not owner acceptance, immutable source snapshot, independent reference check, no unattended release actions. |
 | NUN-0028 | P1 | M0–6 | BA reuse: review ba_core/tack/cdxu component contracts, no automatic import, license/API compatibility; BASS/BASE/BAS pilot profiles. |
-| NUN-4711 | P0 | M2 | Persistent permission profiles: user-managed versioned profile + project scope + session exceptions + revocation, deny prevails; explicitly approve new trust boundaries. See [SPEC 0002](../specs/0002-permission-profiles.md). |
+| NUN-0029 | P0 | M2 | Persistent permission profiles: user-managed versioned profile + project scope + session exceptions + revocation, deny prevails; explicitly approve new trust boundaries. See [SPEC 0002](../specs/0002-permission-profiles.md). |
+| NUN-0030 | P0 | M2 | [Capability registry](../specs/0003-execution-capabilities.md): actual execution host/shell, typed available AND authorized tools, explicit unknown/failure states, controlled rediscovery, no guessed Unix commands on Windows. Test missing-tool and code failures separately. |

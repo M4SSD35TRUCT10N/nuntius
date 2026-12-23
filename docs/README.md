@@ -6,7 +6,7 @@ Kanonische Dokumentation: CommonMark, zweisprachig (DE zuerst, EN danach). Root-
 - [Architektur](ARCHITECTURE.md), [Sicherheitsmodell](SECURITY.md)
 - [Agentenzustand](agents/STATE.md), [Backlog](agents/BACKLOG.md), [Auftragsvorlage](agents/TASK-TEMPLATE.md)
 - [M0](milestones/0000-research.md), [ADR 0001](adr/0001-foundation-decisions.md)
-- [SPEC 0001: Abnahme/Evidenz](specs/0001-acceptance-evidence.md), [SPEC 0002: Policy](specs/0002-permission-profiles.md)
+- [SPEC 0001: Abnahme/Evidenz](specs/0001-acceptance-evidence.md), [SPEC 0002: Policy](specs/0002-permission-profiles.md), [SPEC 0003: Ausführungsfähigkeiten](specs/0003-execution-capabilities.md)
 - [Forschungsnotiz](research/0001-agent-validation-lessons.md), [Benchmark-Protokoll](research/0002-benchmark-protocol.md)
 - [Repository- und Buildprofil](guides/BUILDING.md)
 
@@ -16,6 +16,6 @@ Canonical documentation: CommonMark, bilingual (DE first, EN second). Root files
 - [Architecture](ARCHITECTURE.md), [Security model](SECURITY.md)
 - [Agent state](agents/STATE.md), [Backlog](agents/BACKLOG.md), [Task template](agents/TASK-TEMPLATE.md)
 - [M0](milestones/0000-research.md), [ADR 0001](adr/0001-foundation-decisions.md)
-- [SPEC 0001: acceptance/evidence](specs/0001-acceptance-evidence.md), [SPEC 0002: policy](specs/0002-permission-profiles.md)
+- [SPEC 0001: acceptance/evidence](specs/0001-acceptance-evidence.md), [SPEC 0002: policy](specs/0002-permission-profiles.md), [SPEC 0003: execution capabilities](specs/0003-execution-capabilities.md)
 - [Research note](research/0001-agent-validation-lessons.md), [Benchmark protocol](research/0002-benchmark-protocol.md)
 - [Repository and build profile](guides/BUILDING.md)
