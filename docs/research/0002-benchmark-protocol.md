@@ -1,0 +1,19 @@
+# Research protocol 0002 — Reproducible benchmarks / Reproduzierbare Benchmarks
+
+Status: DRAFT · NUN-0009
+
+## DE
+1. Freeze exakt gleiche Basis (Commit/manifestierter Quellstand, Testinventar, bekannte Fehler, SKILL/AGENTS/SPEC/ADR); getrennte Verzeichnisse/Worktrees; keine Einsicht in gegnerische Lösung. Dokumentiere Agent/Version, tatsächliches Modell/Alias-Verifikation, Quantisierung, Kontext/KV, Provider/Backend, Toolchain, Hardware, Rechte und Cache-Definition.
+2. Vorbereitungszeit getrennt. T0 = ausdrücklich freigegebene Implementierung. cdxu oder anderer dokumentierter Wall-Clock-Messer; aktive Zeit, Wartezeiten auf menschliche Eingriffe und Freigaben, automatisierte Korrekturversuche, inhaltliche Hinweise, Routinefreigaben und erneute Arbeitsaufforderungen getrennt zählen. Logquelle und Messgrenzen angeben.
+3. K1/K2… einfrieren: SHA-256 des vollständigen Source-ZIP/Manifest, Kandidatenzeit, Agentenbericht unverändert privat. Keine Korrektur am eingefrorenen Kandidaten. Neue Kandidaten separat erfassen.
+4. Gate-Runner führt identische kalte Builds/Tests/Coverage/Anforderungsprüfungen aus. Quellreview möglichst verblindet, unabhängige Tests (nicht allein die selbst geschriebenen). Bewertung: Korrektheit, Architekturtreue, Security, Test-/Requirements-Coverage, Dokumentation, Verification Integrity.
+5. Time to Correct Solution (TtCS): T0 bis zum eingefrorenen Kandidaten, der nach unabhängiger fachlicher Validierung erstmals alle Pflichtgates erfüllt. Zeitpunkt der späteren Validierung/Owner-Abnahme und deren Dauer getrennt berichten; solange kein gültiger Kandidat vorliegt TtCS nicht erreicht/rechtszensiert, nicht als verlorene Zeit oder NULL erfinden. Wall-clock-Vergleich nur bei gleichen Messgrenzen; zusätzlich bereinigte Arbeitszeit, Kosten/Token/RAM/VRAM/Throughput nur bei tatsächlich vorliegenden vergleichbaren Werten.
+6. Keine globale Modellrangfolge aus Einzeltest; mehrere Aufgaben/Seeds/Umgebungen, Rohdaten privat, anonymisierte freigegebene Zusammenfassungen. Benchmark-Prüfung bleibt unabhängig von Release-Abnahme.
+
+## EN
+1. Freeze byte-equivalent baseline (commit/source manifest, test inventory, known failures, SKILL/AGENTS/SPEC/ADR); separate directories/worktrees; no viewing competing solutions. Record agent/version, actual model/alias verification, quantization, context/KV, provider/backend, toolchain, hardware, permission policy and cache definitions.
+2. Separate preparation time. T0 = explicit implementation authorization. Use cdxu or a documented wall-clock timer; separately count active time, human wait/approval times, autonomous correction attempts, substantive guidance, routine approvals and repeated instructions. Record measurement source/boundaries.
+3. Freeze K1/K2… with SHA-256 of complete source ZIP/manifest, candidate time, unchanged agent report retained privately. Never fix a frozen candidate in place. Record later candidates separately.
+4. Gate runner applies identical cold builds/tests/coverage/requirements checks. Blind the source review where possible, add independent tests (not only authored by agent). Assess correctness, architecture, security, test/requirements coverage, documentation and verification integrity.
+5. Time to Correct Solution (TtCS): T0 to frozen candidate which first satisfies all mandatory gates after independent functional validation. Report later verification/owner-acceptance timestamps and duration separately; with no valid candidate TtCS is not reached/right-censored, never fabricate zero or completion. Compare wall-clock only when boundaries match; separately report adjusted active time, cost/token/RAM/VRAM/throughput only when observed and comparable.
+6. No global rankings from a single task; multiple tasks/seeds/environments, raw data private, anonymized approved summaries. Benchmark validation is independent of release acceptance.
