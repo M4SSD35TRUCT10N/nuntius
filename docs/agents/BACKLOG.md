@@ -17,18 +17,18 @@ Status aller Einträge: OPEN / Vorschlag; kein Implementierungsauftrag. P0 = Vor
 | NUN-0009 | P1 | M0–6 | Reproduzierbare unabhängige Agenten-Benchmarks: identische Baseline/Task, eingefrorene Kandidaten, blinded Review, TtCS, Wait/Interventions, Evidenz. |
 | NUN-0010 | P0 | M2 | Projekt- und Arbeitsbereichsregistrierung: kanonische Roots, Rechte, Traversal/UNC/Unicode/Symlinks/Junctions/TOCTOU; OS-Grenzen nicht als Shell-Sandbox ausgeben. |
 | NUN-0011 | P0 | M3–4 | Ressourcen-/Kostenbudgets: Zeit, Schritte, Kontext, Bytes, Tokens und Providerkosten; Reservierung vor nicht kostenlosen Effekten, dauerhafte Limits, Unterbrechung/Recovery. |
-| NUN-0012 | P1 | M3 | Kontextverwaltung: Cache/Kompression/Checkpoint, provenance, Pflichtregeln und offene Blocker bleiben erhalten; Summaries nicht als Gate-Evidenz verwenden. |
+| NUN-0012 | P1 | M3 | [Kontextverwaltung und Cache](../specs/0004-context-cache.md): stabiler Prompt-Präfix, budgetierte Kontextauswahl, versionierte Checkpoints, konservative Invalidierung, kontrollierte Kompression; Pflichtregeln, Herkunft und offene Gates bleiben erhalten. |
 | NUN-0013 | P0 | M1–4 | Korrektur- und Stop-Policy: begrenzte Wiederholungen, Stagnationserkennung, expliziter BLOCKED-Status, keine unendliche Schleife oder ungefragte Scope-Ausweitung. |
 | NUN-0014 | P0 | M2–4 | Append-only Audit/Event-Trace mit monotonic sequence, Version, Ursache, redigierten Daten; exportierbar und gegen unerwartetes Reordering getestet. |
 | NUN-0015 | P1 | M5 | NILES-Integration (Assistent/Intent und kontrollierte Delegation) sowie LAIS (Inference-Discovery/Health); getrennte Transport-/Providerverträge, keine produktiven Secrets. |
 | NUN-0016 | P1 | M5 | CLI/TUI mit interaktivem und batchfähigem Modus, Resume/Cancel, klaren Exitcodes, keine Unicode-/Farbpflicht, Redirect-fähige strukturierte Ausgabe. |
 | NUN-0017 | P0 | M0–5 | Nebenläufigkeit ab Architekturphase: begrenzte Worker, isolierte Fixtures/Worktrees, deterministische Aggregation, keine gleichzeitigen Writes in denselben State; Scheduler-Gates. |
-| NUN-0018 | P1 | M4–6 | cdxu-kompatible Messschnittstelle, Gate-Fingerprints, SHA-256-Manifeste, cold-run und negative Coverage-Ratchet-Proben, dokumentierte Messprofile. |
+| NUN-0018 | P1 | M4–6 | cdxu-kompatible Messschnittstelle, Gate-Fingerprints, SHA-256-Manifeste, cold-run und negative Coverage-Ratchet-Proben, dokumentierte Messprofile; kalte/warme Präfixwiederverwendung, Kompressions- und erneute Lesekosten separat messen (SPEC 0004). |
 | NUN-0019 | P1 | M6 | Signed self-update: signiertes Manifest, vertrauenswürdige Schlüssel/Rotation, Download opt-in, Integritätsprüfung, plattformsicherer Austausch, Validierung/Rollback, keine Hintergrundupdates. ba_core als potenzieller gemeinsamer Baustein. |
 | NUN-0020 | P1 | M6 | Lieferkette: SBOM/Lizenzinventar, reproduzierbares vollständiges Quell-ZIP, SHA-256, Release-Signatur/Key-Recovery nach ADR, keine privaten Daten im Archiv. |
 | NUN-0021 | P1 | M2–6 | Portabilität und Performance: Win64/POSIX-Adapter, Hardware-/Providerneutralität, messbare Speicherkosten/Latenzen auf unterschiedlichen Plattformen, keine Herstellerbindung. |
-| NUN-0022 | P2 | M6 | SCM-/Archivadapter für GitHub, später ARCA/Fossil nach eigenem geprüften Migrationsvertrag; keine automatische Veröffentlichung, Hashes/History nicht gleichsetzen. |
-| NUN-0023 | P0 | M0 | BA-STD-Abgleich, Lizenzentscheidung, Vorgabe von Coverage-/Anforderungszielen, DCO-/Review-/Versionsbranch-Policy; keine fingierte Ratifikation. |
+| NUN-0022 | P2 | M6 | SCM-/Archivadapter für GitHub, später ARCA/Fossil nach eigenem geprüften Migrationsvertrag; keine automatische Veröffentlichung, Hashes/History nicht gleichsetzen; echte Feature-/Versionsbranch-Integration und geschützte Baselines prüfen. |
+| NUN-0023 | P0 | M0 | BA-STD-Abgleich, Lizenzentscheidung, Vorgabe von Coverage-/Anforderungszielen, DCO-/Review-/Versionsbranch-Policy; keine fingierte Ratifikation; C89-028/028a/030 und SCM-Profil für Git und Fossil auf freigegebenen Normstand abgleichen. |
 | NUN-0024 | P1 | M5 | Projektvorlagen/Skills: versionierte providerneutrale AGENTS/Task/Policy-Profile, kompatible Adapter-Konfiguration, keine Prompt-Regel als Ersatz technischer Kontrolle. |
 | NUN-0025 | P0 | M2–4 | Geheimnisschutz: scoped transient credentials, keine Secrets in Modellausgabe/Logs/Manifests, redigierte Fehler, synthetic negative tests; getrennte reale Providerfreigabe. |
 | NUN-0026 | P1 | M1–6 | Messbare Progress-/Statusberichte: tatsächliche Zähler, keine erfundenen ETA/Prozente, sparse logs bei Redirect, Fehler/Abschluss eindeutig. |
@@ -54,18 +54,18 @@ All items OPEN/proposed, not implementation authorization. P0 = prerequisite for
 | NUN-0009 | P1 | M0–6 | Reproducible independent agent benchmarks: identical baseline/task, frozen candidates, blinded review, TtCS, wait/intervention and evidence. |
 | NUN-0010 | P0 | M2 | Project/workspace registration: canonical roots, permissions, traversal/UNC/Unicode/symlinks/junctions/TOCTOU; don't claim policy is OS sandboxing. |
 | NUN-0011 | P0 | M3–4 | Resource/cost budgets: time, steps, context, bytes, tokens, provider cost; reserve before paid effects, durable limits, cancel/recovery. |
-| NUN-0012 | P1 | M3 | Context management: cache/compression/checkpoint, provenance, retain required rules and blockers; summaries are not gate evidence. |
+| NUN-0012 | P1 | M3 | [Context and cache management](../specs/0004-context-cache.md): stable prompt prefix, budgeted selection, versioned checkpoints, conservative invalidation, controlled compaction; retain mandatory rules, provenance and open gates. |
 | NUN-0013 | P0 | M1–4 | Correction/stop policy: bounded retries, stagnation detection, explicit BLOCKED state; no infinite loops or unsolicited scope expansion. |
 | NUN-0014 | P0 | M2–4 | Append-only audit/event trace with monotonic sequence, version, cause, redacted data; exportable, tested against unexpected reordering. |
 | NUN-0015 | P1 | M5 | NILES integration (assistant/intent and controlled delegation) and LAIS (inference discovery/health); separate transport/provider contracts, no production secrets. |
 | NUN-0016 | P1 | M5 | CLI/TUI interactive and batch modes, resume/cancel, clear exit codes, no Unicode/color requirement, structured redirected output. |
 | NUN-0017 | P0 | M0–5 | Concurrency from architecture phase: bounded workers, isolated fixtures/worktrees, deterministic aggregation, no concurrent writes to shared state; scheduler gates. |
-| NUN-0018 | P1 | M4–6 | cdxu-compatible measurement, gate fingerprints, SHA-256 manifests, cold runs and negative coverage ratchet probes, documented measurement profiles. |
+| NUN-0018 | P1 | M4–6 | cdxu-compatible measurement, gate fingerprints, SHA-256 manifests, cold runs and negative coverage ratchet probes, documented measurement profiles; measure cold/warm prefix reuse, compaction and reread costs separately (SPEC 0004). |
 | NUN-0019 | P1 | M6 | Signed self-update: signed manifest, trusted keys/rotation, opt-in download, integrity verification, platform-safe replacement, validation/rollback, no background updates. ba_core candidate shared component. |
 | NUN-0020 | P1 | M6 | Supply chain: SBOM/license inventory, reproducible complete source ZIP, SHA-256, release signature/key recovery per ADR, no private archive contents. |
 | NUN-0021 | P1 | M2–6 | Portability/performance: Win64/POSIX adapters, hardware/provider neutrality, measurable memory cost/latency across platforms, no vendor lock-in. |
-| NUN-0022 | P2 | M6 | SCM/archive adapters for GitHub, later ARCA/Fossil after reviewed migration; no autonomous publication or conflating hashes/history. |
-| NUN-0023 | P0 | M0 | BA-STD alignment, license decision, coverage/requirements targets, DCO/review/version branch policy; no fabricated ratification. |
+| NUN-0022 | P2 | M6 | SCM/archive adapters for GitHub, later ARCA/Fossil after reviewed migration; no autonomous publication or conflating hashes/history; verify actual feature/version branch integration and protected baselines. |
+| NUN-0023 | P0 | M0 | BA-STD alignment, license decision, coverage/requirements targets, DCO/review/version branch policy; no fabricated ratification; reconcile C89-028/028a/030 and Git/Fossil SCM profile with approved standards. |
 | NUN-0024 | P1 | M5 | Project templates/skills: versioned provider-neutral AGENTS/task/policy profiles, compatible adapter config, prompt rules never substitute for technical controls. |
 | NUN-0025 | P0 | M2–4 | Secret protection: scoped transient credentials, no secrets in model output/logs/manifests, redacted errors, synthetic negatives; separate real-provider authorization. |
 | NUN-0026 | P1 | M1–6 | Measurable progress/status: actual counters, no fabricated ETA/percentages, sparse redirected logs, distinct failure/completion. |
