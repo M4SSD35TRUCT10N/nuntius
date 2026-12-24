@@ -1,0 +1,26 @@
+# Generated / local artifacts
+/build/
+/dist/
+/coverage/local/
+/.cdxu/
+/docs/history/
+/.local/
+/.state/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.gcov
+*.gcda
+*.gcno
+*.log
+*.zip
+*.zip.sha256
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
