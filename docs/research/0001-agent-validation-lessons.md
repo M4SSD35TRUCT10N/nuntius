@@ -21,6 +21,8 @@ Im internen Versuch wurde durch unabhängige Build-/Testaufrufe der Unterschied 
 
 Die praktische Erkenntnis: Maschinenprüfbare Projektinvarianten und Akzeptanzkriterien sind wirksamer als allein durch Prompts erzwungene Disziplin. Keine nachträgliche Freigabe eines Kandidaten, kein Rückschluss auf alle Modelle oder Agenten.
 
+**Nachtrag 2026-12-24:** Die Versuchsreihe wurde nach drei lokalen Implementierungsversuchen beendet. Im letzten Versuch waren die nativen Build-/Test-Exitcodes grün, die unabhängige Strict-C89-Kaltkompilierung und gültige fachliche Zustandsproben scheiterten jedoch; neue erforderliche Integrations- und Regressionstests fehlten. Die Ursache des Build-Widerspruchs ist nicht belegt. Ein Ausgabelimit erforderte manuelle Fortsetzung. Vorhandene Skills und größerer Kontext garantierten weder Befolgung noch fachlichen Erfolg. Konkrete Folgeanforderungen stehen im [Backlog](../agents/BACKLOG.md); keine privaten Versuchsdaten, Modellrangfolge oder erneute Versuchspflicht.
+
 ## EN
 
 Controlled engineering comparisons provide concrete design requirements, not universal model rankings. Agent framework, model, quantization, provider, prompt/context management, tool integration, hardware and human wait times are confounders. Comparing two stacks is not automatically an isolated LLM comparison.
@@ -39,3 +41,5 @@ An internal experiment's independent build/test invocations distinguished a cand
 | Strong agent architecture can be assessed separately from weak current model integration | Decouple provider/tools, interchangeable adapters and controlled benchmarks (0001, 0009) |
 
 Lesson: machine-checkable project invariants and acceptance criteria are more reliable than prompt-only discipline. No retrospective candidate acceptance or generalization to all models or agents.
+
+**Update 2026-12-24:** The series ended after three local implementation attempts. The last native build/test exit codes were green, yet an independent strict C89 cold build and valid functional state probes failed; required new integration/regression tests were absent. The cause of the build discrepancy is not established. An output limit required manual continuation. Available skills and larger context did not guarantee adherence or functional success. See the [backlog](../agents/BACKLOG.md) for refined requirements; no private data, model ranking or obligation to repeat the experiment.

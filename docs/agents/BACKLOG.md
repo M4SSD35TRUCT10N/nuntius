@@ -37,6 +37,21 @@ Status aller Einträge: OPEN / Vorschlag; kein Implementierungsauftrag. P0 = Vor
 | NUN-0029 | P0 | M2 | Persistente Berechtigungsprofile: benutzerverwaltetes, versioniertes Profil + Projektscope + Session-Ausnahmen + Widerruf, deny hat Vorrang; neue Vertrauensbereiche explizit bewilligen. Siehe [SPEC 0002](../specs/0002-permission-profiles.md). |
 | NUN-0030 | P0 | M2 | [Capability-Register](../specs/0003-execution-capabilities.md): tatsächlicher Ausführungshost und Shell, typisierte verfügbare UND autorisierte Tools, explizite Unbekannt-/Fehlerzustände, kontrollierte Neuentdeckung, keine geratenen Unix-Befehle unter Windows. Missing-tool- und Codefehler getrennt testen. |
 
+### Präzisierte Abnahmesignale aus abgeschlossener Versuchsreihe (2026-12-24)
+
+Ergänzungen bestehender IDs; keine neue Implementierungsfreigabe. Drei lokale Entwicklungsversuche lieferten keinen abnahmefähigen Kandidaten, obwohl zuletzt native Build-/Test-Exitcodes null gemeldet wurden. Kaltbuild und unabhängige fachliche Prüfung widersprachen der Fertigmeldung. Weitere Wiederholung derselben Aufgabe in der untersuchten Labor-Konfiguration beendet. Keine universelle Modellrangfolge; Modellwahl bleibt providerneutral.
+
+| Bestehende ID | Konkreter Prüfauftrag |
+| --- | --- |
+| NUN-0004/0005/0006/0027 | Gate-Runner friert Quellmanifest, Compilerprofil und Pflicht-Testinventar ein; leere isolierte Build- UND Cachebereiche; tatsächliche Zielausführung, Exitcodes und Testanzahl. Native grüne Ergebnisse und unabhängige Strict-C89-Fehler getrennt erhalten; Widerspruch blockiert Gesamt-PASS, nicht mutmaßlich als Cachefehler erklären. Negativfixture: alter Testbestand grün, neuer Vertrag defekt oder neuer Quellstand nicht kompiliert. |
+| NUN-0004/0005 | Anforderungs-ID → tatsächlicher Laufzeitpfad → unabhängiger positiver/negativer Test. Prüfe neue normative Zustandsformate per gültiger Eingabe und kanonischem Roundtrip; pauschale Ablehnung aller Eingaben besteht keinen Negativtest allein. Prüfe transaktionale Persistenz-/Aufrufreihenfolge und Recovery mit Fakes/Fault-Injection; Hilfsstruktur ohne echte Integration zählt nicht. |
+| NUN-0006/0018 | Coverage real je Profil messen (Covered/Total, Produktions-/Header-Scope, unveränderter Ratchet, Negativprobe knapp unter der Schwelle); fehlende Messung bleibt BLOCKED. Keine historischen PASS oder Modell-CLAIM als neue Evidenz. |
+| NUN-0012/0013/0014 | Ausgabelimit-/Streamabbruch als unvollständig markieren; begrenzte automatische Fortsetzungen, kein Abschluss aus abgeschnittener Antwort. Nach Budgeterschöpfung PAUSED/BLOCKED, Checkpoint mit unverifizierten Änderungen, bekannten Fehlern, offenen Gates und nächstem Schritt; beim Resume Nachweise/Seiteneffekte revalidieren. Automatische Fortsetzungen und menschliche Eingriffe separat zählen. |
+| NUN-0030/0013 | Testfälle für PowerShell-`where`-Alias trotz erreichbarer Executables, `Get-Command`-Typauflösung und sichere Versionsprobe; strukturierte Tool-Ergebnisse (nicht ungeprüft als String), unbekannter Toolname/fehlende Laufzeit-API. Scheiternde Discovery-Skripte sind kein Beweis fehlender Toolchain. Keine Wiederholung ohne neue Evidenz. |
+| NUN-0009/0018/0024 | Skill-Dateihash, bestätigtes Laden und beobachtete Befolgung trennen. Task-Fertigmeldung, eingefrorener Kandidat, verifizierter Abschluss, Owner-Abnahme, Korrektur/Operatorwartezeit separat. Ohne gültigen Kandidaten TtCS nicht erreicht. Größerer Kontext und Skillwechsel sind mehrere Variablen; keine kausale Attribution ohne kontrollierte Messung. |
+| NUN-0020/0027 | Source-only-Manifest/Archiv-Positivliste; Tests gegen versehentliche Aufnahme von Build-/Compiler-/Tack-Caches, Sicherungskopien, lokalen Konfigurationen/States und SCM-Verwaltungsdaten. Notwendige Abhängigkeitsquellen ausdrücklich manifestieren, keine produktiven Zustände oder Secrets. |
+
+
 ## EN
 
 All items OPEN/proposed, not implementation authorization. P0 = prerequisite for safely accepted core; P1 = core value; P2 = later expansion. Stable IDs; sequence is not an approval plan.
@@ -73,3 +88,17 @@ All items OPEN/proposed, not implementation authorization. P0 = prerequisite for
 | NUN-0028 | P1 | M0–6 | BA reuse: review ba_core/tack/cdxu component contracts, no automatic import, license/API compatibility; BASS/BASE/BAS pilot profiles. |
 | NUN-0029 | P0 | M2 | Persistent permission profiles: user-managed versioned profile + project scope + session exceptions + revocation, deny prevails; explicitly approve new trust boundaries. See [SPEC 0002](../specs/0002-permission-profiles.md). |
 | NUN-0030 | P0 | M2 | [Capability registry](../specs/0003-execution-capabilities.md): actual execution host/shell, typed available AND authorized tools, explicit unknown/failure states, controlled rediscovery, no guessed Unix commands on Windows. Test missing-tool and code failures separately. |
+
+### Refined acceptance signals from the closed experiment (2026-12-24)
+
+Refinements to existing IDs; no new implementation authorization. Three local development attempts produced no acceptable candidate, even though the last reported zero native build/test exit codes. A cold build and independent functional checks contradicted the completion claim. Further repetitions of the same task in the tested laboratory configuration have been stopped. No universal model ranking; model selection remains provider-neutral.
+
+| Existing ID | Concrete acceptance task |
+| --- | --- |
+| NUN-0004/0005/0006/0027 | Gate runner freezes source manifest, compiler profile and mandatory test inventory; empty isolated build AND cache directories; observe actual target execution, exit codes and test counts. Preserve green native results and independent strict C89 failures separately; contradiction blocks overall PASS, do not speculate that cache is the cause. Negative fixture: old suite passes, new contract fails or changed sources were never compiled. |
+| NUN-0004/0005 | Requirement ID → actual runtime path → independent positive/negative test. Verify new normative state formats using valid input and canonical roundtrip; rejecting all inputs does not by itself prove a negative test. Verify transactional persistence/call ordering and recovery with fakes/fault injection; helper structures without actual integration do not count. |
+| NUN-0006/0018 | Measure real coverage per profile (covered/total, production/header scope, unchanged ratchet, negative probe just below threshold); missing measurements remain BLOCKED. Historical PASS and model CLAIM never constitute new evidence. |
+| NUN-0012/0013/0014 | Mark output-limit/stream termination as incomplete; bound automatic continuations, never complete from truncated output. At limit PAUSED/BLOCKED with checkpoint containing unverified changes, known failures, open gates and next step; revalidate evidence/effects on resume. Count automatic continuations and human interventions separately. |
+| NUN-0030/0013 | Test PowerShell `where` alias despite reachable executables, `Get-Command` typed resolution and safe version probe; structured tool returns (not assumed strings), unknown tool name/missing runtime API. A failed discovery script does not prove a missing toolchain. No repeat without new evidence. |
+| NUN-0009/0018/0024 | Separate skill file hash, confirmed loading and observed adherence. Distinguish completion claim, frozen candidate, verified completion, owner acceptance, correction and operator wait. With no valid candidate TtCS is not reached. Larger context and skill changes are multiple variables; no causal attribution without controlled measurement. |
+| NUN-0020/0027 | Source-only manifest/archive allowlist; tests against accidental inclusion of build/compiler/tack caches, backup copies, local config/state and SCM metadata. Explicitly manifest required dependency sources; no production states or secrets. |
