@@ -36,6 +36,7 @@ Status aller Einträge: OPEN / Vorschlag; kein Implementierungsauftrag. P0 = Vor
 | NUN-0028 | P1 | M0–6 | BA-Wiederverwendung: Komponentenverträge mit ba_core/tack/cdxu prüfen, keine automatische Übernahme, Lizenz- und API-Kompatibilität bewerten; BASS/BASE/BAS-Pilotprofile. |
 | NUN-0029 | P0 | M2 | Persistente Berechtigungsprofile: benutzerverwaltetes, versioniertes Profil + Projektscope + Session-Ausnahmen + Widerruf, deny hat Vorrang; neue Vertrauensbereiche explizit bewilligen. Siehe [SPEC 0002](../specs/0002-permission-profiles.md). |
 | NUN-0030 | P0 | M2 | [Capability-Register](../specs/0003-execution-capabilities.md): tatsächlicher Ausführungshost und Shell, typisierte verfügbare UND autorisierte Tools, explizite Unbekannt-/Fehlerzustände, kontrollierte Neuentdeckung, keine geratenen Unix-Befehle unter Windows. Missing-tool- und Codefehler getrennt testen. |
+| NUN-0031 | P0 | M0–2 | Maschinenlesbarer Capability-Vertrag: versioniertes, streng begrenztes INI-Profil bzw. verifizierte strukturierte Adapter-Evidenz; Parsing, Validierung, Capability-Entscheid, Autorisierung und Ausführung getrennt. Unbekannt/widersprüchlich/veraltet sperrt erforderliche Aktionen. Spezifikation und Umsetzung erst nach Abschluss von LAIS 1.1.0 und gesonderter Freigabe. |
 
 ### Präzisierte Abnahmesignale aus abgeschlossener Versuchsreihe (2026-12-24)
 
@@ -50,6 +51,46 @@ Ergänzungen bestehender IDs; keine neue Implementierungsfreigabe. Drei lokale E
 | NUN-0030/0013 | Testfälle für PowerShell-`where`-Alias trotz erreichbarer Executables, `Get-Command`-Typauflösung und sichere Versionsprobe; strukturierte Tool-Ergebnisse (nicht ungeprüft als String), unbekannter Toolname/fehlende Laufzeit-API. Scheiternde Discovery-Skripte sind kein Beweis fehlender Toolchain. Keine Wiederholung ohne neue Evidenz. |
 | NUN-0009/0018/0024 | Skill-Dateihash, bestätigtes Laden und beobachtete Befolgung trennen. Task-Fertigmeldung, eingefrorener Kandidat, verifizierter Abschluss, Owner-Abnahme, Korrektur/Operatorwartezeit separat. Ohne gültigen Kandidaten TtCS nicht erreicht. Größerer Kontext und Skillwechsel sind mehrere Variablen; keine kausale Attribution ohne kontrollierte Messung. |
 | NUN-0020/0027 | Source-only-Manifest/Archiv-Positivliste; Tests gegen versehentliche Aufnahme von Build-/Compiler-/Tack-Caches, Sicherungskopien, lokalen Konfigurationen/States und SCM-Verwaltungsdaten. Notwendige Abhängigkeitsquellen ausdrücklich manifestieren, keine produktiven Zustände oder Secrets. |
+
+
+### Architekturlehre aus der LAIS-1.1.0-Abnahme (2026-12-25)
+
+Ergänzung NUN-0031; Vorschlag zur späteren Präzisierung von SPEC 0003,
+NUN-0030 und NUN-0004/0006. Keine M0-Abnahme, M1-/M2-Freigabe oder Änderung
+des laufenden LAIS-Releaseumfangs.
+
+- Maschinenlesbare Verträge steuern; menschenlesbare Hilfe, stdout/stderr,
+  Modellmeldungen und Logs informieren. Keine Autorisierung oder bestätigte
+  Fähigkeit allein daraus ableiten. Externe Systeme ohne strukturierten
+  Vertrag nur über eng begrenzte, real qualifizierte und versionierte
+  Adapter anbinden; kein universeller Freitextparser als Vertrauensanker.
+- INI als bevorzugtes einfaches internes Austausch-/Profilformat im Rahmen
+  eines noch zu genehmigenden ADR prüfen. Grammatik, Kodierung, Größen- und
+  Zahlengrenzen, Eindeutigkeit von Schlüsseln/Abschnitten, Pflichtfelder,
+  zulässige Werte und kanonische Serialisierung festlegen. Unbekannte
+  Versionen, fehlende/mehrdeutige Pflichtfelder, Duplikate, Überläufe und
+  Trunkierung sicher behandeln; keine stillschweigende Fähigkeit.
+  Benutzervorgaben sind Sollwerte, keine Runtime-Evidenz.
+- Capability-Snapshot an tatsächlichen Host/Adapter/Tool-Identität,
+  Version/Build, gegebenenfalls Integritätshash, Schema und nachgewiesenen
+  effektiven Werten binden. Bei Drift invalidieren und kontrolliert
+  neuentdecken. Fähigkeit (AVAILABLE/UNAVAILABLE/UNKNOWN), Policy
+  (erlaubt/verweigert/Freigabe erforderlich) und beobachteten Laufzeiterfolg
+  getrennt halten; Modell und externe Adapter erteilen keine Rechte.
+- Striktes ISO C89 mit kleinen begrenzten Funktionen, typisierten
+  Ergebnissen, expliziten Fehlercodes, Besitzregeln und Seiteneffekten:
+  Parsing -> Validierung -> Capability-Entscheid -> Policy/Plan ->
+  Ausführung -> unabhängige Evidenz. Entscheidungen sind deterministisch,
+  Validierung hat keine Seiteneffekte; nur validierte autorisierte Pläne
+  dürfen ausgeführt werden. C89 allein ersetzt den Vertrag nicht.
+- Abnahmesignale: gültige Schema-Roundtrips, negative/positive/grenzwertige
+  Eingaben, Mehrdeutigkeiten und äquivalente Formatierungen (metamorphische
+  Tests), widersprüchliche Aliase, unbekannter Zustand, veralteter/ersetzter
+  Adapter, echte Fehlercodes und Nachweis, dass abgelehnte Fälle keine
+  Ausführung oder Rechteänderung bewirken. Identische Eingaben ergeben
+  identische Entscheidungen. Tatsächlich installierte Tools separat
+  read-only und später nativ qualifizieren; synthetisch grün ist keine
+  Betriebsfreigabe. Keine neue Abhängigkeit ohne ADR.
 
 
 ## EN
@@ -88,6 +129,7 @@ All items OPEN/proposed, not implementation authorization. P0 = prerequisite for
 | NUN-0028 | P1 | M0–6 | BA reuse: review ba_core/tack/cdxu component contracts, no automatic import, license/API compatibility; BASS/BASE/BAS pilot profiles. |
 | NUN-0029 | P0 | M2 | Persistent permission profiles: user-managed versioned profile + project scope + session exceptions + revocation, deny prevails; explicitly approve new trust boundaries. See [SPEC 0002](../specs/0002-permission-profiles.md). |
 | NUN-0030 | P0 | M2 | [Capability registry](../specs/0003-execution-capabilities.md): actual execution host/shell, typed available AND authorized tools, explicit unknown/failure states, controlled rediscovery, no guessed Unix commands on Windows. Test missing-tool and code failures separately. |
+| NUN-0031 | P0 | M0–2 | Machine-readable capability contract: versioned, strictly bounded INI profile or verified structured adapter evidence; separate parsing, validation, capability decision, authorization and execution. Unknown/contradictory/stale evidence blocks required actions. Specify and implement only after LAIS 1.1.0 closure and separate authorization. |
 
 ### Refined acceptance signals from the closed experiment (2026-12-24)
 
@@ -102,3 +144,39 @@ Refinements to existing IDs; no new implementation authorization. Three local de
 | NUN-0030/0013 | Test PowerShell `where` alias despite reachable executables, `Get-Command` typed resolution and safe version probe; structured tool returns (not assumed strings), unknown tool name/missing runtime API. A failed discovery script does not prove a missing toolchain. No repeat without new evidence. |
 | NUN-0009/0018/0024 | Separate skill file hash, confirmed loading and observed adherence. Distinguish completion claim, frozen candidate, verified completion, owner acceptance, correction and operator wait. With no valid candidate TtCS is not reached. Larger context and skill changes are multiple variables; no causal attribution without controlled measurement. |
 | NUN-0020/0027 | Source-only manifest/archive allowlist; tests against accidental inclusion of build/compiler/tack caches, backup copies, local config/state and SCM metadata. Explicitly manifest required dependency sources; no production states or secrets. |
+
+### Architectural lesson from LAIS 1.1.0 acceptance (2026-12-25)
+
+NUN-0031 addition; proposal for later refinement of SPEC 0003,
+NUN-0030 and NUN-0004/0006. No M0 acceptance, M1/M2 authorization or
+change to the ongoing LAIS release scope.
+
+- Machine-readable contracts control; human-readable help, stdout/stderr,
+  model reports and logs inform. Never infer authorization or confirmed
+  capability from them alone. Integrate external systems without a
+  structured contract only through narrowly scoped, actually qualified,
+  versioned adapters; no universal free-text parser as trust anchor.
+- Evaluate INI as a preferred simple internal exchange/profile format
+  under an ADR yet to be approved. Specify grammar, encoding, size and
+  numeric bounds, unique keys/sections, mandatory fields, allowed values
+  and canonical serialization. Treat unknown versions, missing/ambiguous
+  required fields, duplicates, overflow and truncation safely; no implicit
+  capability. User preferences are desired values, not runtime evidence.
+- Bind capability snapshots to actual host/adapter/tool identity,
+  version/build, integrity hash where applicable, schema and evidenced
+  effective values. Invalidate on drift and rediscover in a controlled way.
+  Separate capability (AVAILABLE/UNAVAILABLE/UNKNOWN), policy
+  (allowed/denied/approval required) and observed runtime success; models
+  and external adapters grant no rights.
+- Strict ISO C89 with small bounded functions, typed results, explicit
+  error codes, ownership and side effects: parse -> validate -> decide
+  capability -> policy/plan -> execute -> independent evidence.
+  Decisions are deterministic, validation has no side effects; execute
+  only validated authorized plans. C89 alone does not replace the contract.
+- Acceptance signals: valid schema roundtrips, negative/positive/boundary
+  inputs, ambiguity and equivalent formatting (metamorphic tests),
+  conflicting aliases, unknown state, stale/substituted adapter, actual
+  error codes and proof that rejected cases cannot execute or change
+  rights. Identical inputs yield identical decisions. Separately qualify
+  actually installed tools read-only and later natively; passing synthetic
+  tests is not operational acceptance. No new dependency without an ADR.
